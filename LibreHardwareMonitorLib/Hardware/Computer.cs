@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using LibreHardwareMonitor.Hardware.Motherboard.AppleSmc;
 using LibreHardwareMonitor.Hardware.Battery;
 using LibreHardwareMonitor.Hardware.Controller.AeroCool;
 using LibreHardwareMonitor.Hardware.Controller.AquaComputer;
@@ -526,7 +527,8 @@ public class Computer : IComputer
     {
         if (_motherboardEnabled)
             Add(new MotherboardGroup(_smbios, _settings));
-
+            Add(new AppleSmcGroup(_settings));
+            
         if (_cpuEnabled)
             Add(new CpuGroup(_settings));
 
